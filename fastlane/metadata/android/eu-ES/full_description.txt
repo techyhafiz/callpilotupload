@@ -1,0 +1,43 @@
+📞 DEI ADIMENSUAGOA, ARGITASUNERAKO DISEINUA
+
+Phonexa pribatutasunean oinarritutako telefono-aplikazio bat da, dei-esperientzia garbi, fidagarria eta eraginkorra nahi duten erabiltzaileentzat eraikia. Fossify Telefonoan oinarrituta eta bidegurutze independente gisa garatua, Phonexa-ek hobekuntza nabarmenak sartzen ditu deien kudeaketan, erabilgarritasunean eta errendimenduan, guztiz doakoa eta kode irekia izaten jarraitzen duen bitartean.
+
+🔒 PRIBATUTASUNA LEHENENGO
+
+Zure telefono-aplikazioak zuretzat funtzionatu beharko luke, ez zure jarraipena. Phonexa-ek ez du iragarkirik, ez jarraitzailerik, ez erosketarik eta ez alferrikako datu-bilketarik. Zure deien historia, kontaktuak eta komunikazioa zure kontrolpean jarraitzen dute.
+
+📋 DEIALDIAREN HISTORIA BIRIMAGINATUA
+
+Phonexa-ek deien historia sistema birdiseinatu bat aurkezten du abiaduran eta erabilgarritasunean oinarrituta.
+
+Dei-erregistro tradizionalak denborarekin nahastuta egon daitezke, kontaktu bereko milaka sarrera bikoiztuak bistaratuz. Phonexa-ek beste ikuspegi bat hartzen du azken deiak deitzaile bakarren inguruan antolatuz, dei-erregistro historiko guztiak aldi berean kargatu beharrean.
+
+Abantailen artean daude:
+
+• Abiarazi azkarragoa eta nabigazio leunagoa
+• Azken deien interfaze garbiagoa
+• Deialdi errepikatuen sarreren nahasmena murriztu da
+• Deiaren xehetasunen orria kontaktu bakoitzarentzat
+• Deien historia osoa eskuragarri behar denean
+
+Azken deien ikuspegi nagusian deitzaile beraren ehunka sarrera errepikatu ordez, Phonexa-ek zure komunikazio-historiaren ikuspegi orokorra erakusten du. Dei-erregistro zehatzak eskuragarri geratzen dira deiaren xehetasunen pantaila dedikatuaren bidez.
+
+🎨 DISEINU MODERNOA ETA ERABILTZAILEA
+
+Phonexa-ek erabilgarritasunari eta argitasunari ardaztutako interfazearen hobekuntzak aurkezten ditu. Interfazea ezaguna sentitzeko diseinatuta dago telefonoaren eguneroko erabilerarako esperientzia errazagoa eskaintzen duen bitartean.
+
+⚡ AZKARRA ETA ARINA
+
+Eraginkorra eta sentikorra izateko eraikia, Phonexa-ek markatzailean eta azken deien pantailetan alferrikako datuen prozesamendua murrizten du, dei-historia handiak dituzten erabiltzaileei ere esperientzia leuna mantentzen laguntzen die.
+
+🌍 ITURRI GUZTIZ IREKIA
+
+Phonexa kode irekiko softwarea da. Edonork ikus dezake iturburu-kodea, hobekuntzak lagundu edo proiektuaren etorkizuna moldatzen lagundu.
+
+❤️ KOMUNITATEAK BURUZKO GARAPENA
+
+Phonexa Fossify Telefonoaren fork independente bat da, dei-esperientzia hobetzeko sortua garapen bideratuaren eta erabiltzaileek gidatutako hobekuntzen bidez.
+
+Deskargatu Phonexa eta gozatu telefono-esperientzia garbiagoa, azkarragoa eta pribatutasuna errespetatzen duena.
+
+Iturburu irekiko kodea: https://www.github.com/dhlipmpms/Phonexa

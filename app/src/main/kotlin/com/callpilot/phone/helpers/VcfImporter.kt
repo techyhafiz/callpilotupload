@@ -1,0 +1,494 @@
+package com.callpilot.phone.helpers
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.provider.ContactsContract.CommonDataKinds
+import android.provider.ContactsContract.CommonDataKinds.Im
+import android.provider.ContactsContract.CommonDataKinds.Phone
+import android.provider.ContactsContract.CommonDataKinds.StructuredPostal
+import android.util.Log
+import android.widget.Toast
+import androidx.core.content.FileProvider
+import ezvcard.Ezvcard
+import ezvcard.VCard
+import ezvcard.util.PartialDate
+import org.fossify.commons.extensions.getCachePhoto
+import org.fossify.commons.extensions.normalizePhoneNumber
+import org.fossify.commons.extensions.showErrorToast
+import org.fossify.commons.helpers.ContactsHelper
+import org.fossify.commons.helpers.DEFAULT_MIMETYPE
+import org.fossify.commons.models.PhoneNumber
+import org.fossify.commons.models.contacts.Address
+import org.fossify.commons.models.contacts.Contact
+import org.fossify.commons.models.contacts.Email
+import org.fossify.commons.models.contacts.Event
+import org.fossify.commons.models.contacts.Group
+import org.fossify.commons.models.contacts.IM
+import org.fossify.commons.models.contacts.Organization
+import com.callpilot.phone.helpers.VcfImporter.ImportResult.IMPORT_FAIL
+import com.callpilot.phone.helpers.VcfImporter.ImportResult.IMPORT_OK
+import com.callpilot.phone.extensions.getCanonicalPhoneNumber
+import com.callpilot.phone.helpers.VcfImporter.ImportResult.IMPORT_PARTIAL
+import java.io.File
+import java.io.FileOutputStream
+import java.net.URLDecoder
+import java.time.LocalDate
+import java.util.Locale
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+
+class VcfImporter(val context: Context) {
+    companion object {
+        private const val TAG = "VcfImporter"
+        private const val EXISTING_CONTACTS_TIMEOUT_SECONDS = 30L
+    }
+
+    enum class ImportResult {
+        IMPORT_FAIL, IMPORT_OK, IMPORT_PARTIAL
+    }
+
+    private var contactsImported = 0
+    private var contactsFailed = 0
+    private var contactsSkipped = 0
+
+    fun importContacts(path: String, targetContactSource: String): ImportResult {
+        contactsImported = 0
+        contactsFailed = 0
+        contactsSkipped = 0
+        try {
+            val inputStream = if (path.contains("/")) {
+                File(path).inputStream()
+            } else {
+                context.assets.open(path)
+            }
+
+            val ezContacts = inputStream.use { stream ->
+                Ezvcard.parse(stream).all()
+            }
+            val existingContactKeys = getExistingContactKeys(targetContactSource)
+            val storedGroups by lazy { ContactsHelper(context).getStoredGroupsSync() }
+            for (ezContact in ezContacts) {
+                try {
+                val structuredName = ezContact.structuredName
+                val prefix = structuredName?.prefixes?.firstOrNull() ?: ""
+                val firstName = structuredName?.given ?: ""
+                val middleName = structuredName?.additionalNames?.firstOrNull() ?: ""
+                val surname = structuredName?.family ?: ""
+                val suffix = structuredName?.suffixes?.firstOrNull() ?: ""
+                val nickname = ezContact.nickname?.values?.firstOrNull() ?: ""
+                var photoUri = ""
+
+                val phoneNumbers = ArrayList<PhoneNumber>()
+                ezContact.telephoneNumbers.forEach {
+                    val number = it.text ?: return@forEach
+                    if (number.isBlank()) return@forEach
+                    val type = getPhoneNumberTypeId(
+                        type = it.types.firstOrNull()?.value ?: MOBILE,
+                        subtype = it.types.getOrNull(1)?.value
+                    )
+                    val label = if (type == Phone.TYPE_CUSTOM) {
+                        it.types.firstOrNull()?.value ?: ""
+                    } else {
+                        ""
+                    }
+
+                    val preferred = getPreferredValue(it.types.lastOrNull()?.value) == 1
+                    phoneNumbers.add(
+                        PhoneNumber(
+                            value = number,
+                            type = type,
+                            label = label,
+                            normalizedNumber = number.normalizePhoneNumber(),
+                            isPrimary = preferred
+                        )
+                    )
+                }
+
+                val emails = ArrayList<Email>()
+                ezContact.emails.forEach {
+                    val email = it.value ?: return@forEach
+                    val type = getEmailTypeId(it.types.firstOrNull()?.value ?: HOME)
+                    val label = if (type == CommonDataKinds.Email.TYPE_CUSTOM) {
+                        it.types.firstOrNull()?.value ?: ""
+                    } else {
+                        ""
+                    }
+
+                    if (email.isNotEmpty()) {
+                        emails.add(Email(email, type, label))
+                    }
+                }
+
+                val addresses = ArrayList<Address>()
+                ezContact.addresses.forEach {
+                    var address = it.streetAddress ?: ""
+                    val type = getAddressTypeId(it.types.firstOrNull()?.value ?: HOME)
+                    val label = if (type == StructuredPostal.TYPE_CUSTOM) {
+                        it.types.firstOrNull()?.value ?: ""
+                    } else {
+                        ""
+                    }
+                    val country = it.country ?: ""
+                    val region = it.region ?: ""
+                    val city = it.locality ?: ""
+                    val postcode = it.postalCode ?: ""
+                    val pobox = it.poBox ?: ""
+                    val street = it.streetAddress ?: ""
+                    val neighborhood = it.extendedAddress ?: ""
+
+                    if (it.locality?.isNotEmpty() == true) {
+                        address += " ${it.locality} "
+                    }
+
+                    if (it.region?.isNotEmpty() == true) {
+                        if (address.isNotEmpty()) {
+                            address = "${address.trim()}, "
+                        }
+                        address += "${it.region} "
+                    }
+
+                    if (it.postalCode?.isNotEmpty() == true) {
+                        address += "${it.postalCode} "
+                    }
+
+                    if (it.country?.isNotEmpty() == true) {
+                        address += "${it.country} "
+                    }
+
+                    address = address.trim()
+                    if (address.isNotEmpty()) {
+                        addresses.add(
+                            Address(
+                                value = address,
+                                type = type,
+                                label = label,
+                                country = country,
+                                region = region,
+                                city = city,
+                                postcode = postcode,
+                                pobox = pobox,
+                                street = street,
+                                neighborhood = neighborhood
+                            )
+                        )
+                    }
+                }
+
+                val events = ArrayList<Event>()
+                ezContact.anniversaries.forEach { anniversary ->
+                    try {
+                        val date = anniversary.date
+                        val partial = anniversary.partialDate
+                        when {
+                            date != null -> events.add(
+                                Event(
+                                    formatDateToDayCode(LocalDate.from(date)),
+                                    CommonDataKinds.Event.TYPE_ANNIVERSARY
+                                )
+                            )
+                            partial != null && partial.month != null && partial.date != null -> events.add(
+                                Event(
+                                    formatPartialDateToDayCode(partial),
+                                    CommonDataKinds.Event.TYPE_ANNIVERSARY
+                                )
+                            )
+                        }
+                    } catch (_: Exception) {
+                    }
+                }
+
+                ezContact.birthdays.forEach { birthday ->
+                    try {
+                        val date = birthday.date
+                        val partial = birthday.partialDate
+                        when {
+                            date != null -> events.add(
+                                Event(
+                                    formatDateToDayCode(LocalDate.from(date)),
+                                    CommonDataKinds.Event.TYPE_BIRTHDAY
+                                )
+                            )
+                            partial != null && partial.month != null && partial.date != null -> events.add(
+                                Event(
+                                    formatPartialDateToDayCode(partial),
+                                    CommonDataKinds.Event.TYPE_BIRTHDAY
+                                )
+                            )
+                        }
+                    } catch (_: Exception) {
+                    }
+                }
+
+                val starred = 0
+                val contactId = 0
+                val notes = ezContact.notes.firstOrNull()?.value ?: ""
+                val groups = getContactGroups(ezContact, storedGroups)
+                val company = ezContact.organization?.values?.firstOrNull() ?: ""
+                val jobPosition = ezContact.titles?.firstOrNull()?.value ?: ""
+                val organization = Organization(company, jobPosition)
+                val websites = ArrayList(ezContact.urls.mapNotNull { it.value?.takeIf { u -> u.isNotBlank() } })
+                val photoData = ezContact.photos.firstOrNull()?.data
+                val photo = if (photoData != null) {
+                    decodeSampledPhoto(photoData)
+                } else {
+                    null
+                }
+
+                val thumbnailUri = savePhoto(photoData)
+                if (thumbnailUri.isNotEmpty()) {
+                    photoUri = thumbnailUri
+                }
+
+                val ringtone: String? = null
+
+                val IMs = ArrayList<IM>()
+                ezContact.impps.forEach {
+                    val uri = it.uri ?: return@forEach
+                    val typeString = uri.scheme.orEmpty()
+                    val rawStr = uri.toString()
+                    val encodedValue = if (typeString.isNotEmpty() && rawStr.length > typeString.length + 1) {
+                        rawStr.substring(typeString.length + 1)
+                    } else {
+                        rawStr
+                    }
+                    val value = try {
+                        URLDecoder.decode(encodedValue, "UTF-8")
+                    } catch (_: Exception) {
+                        encodedValue
+                    }
+                    val type = when {
+                        it.isAim -> Im.PROTOCOL_AIM
+                        it.isYahoo -> Im.PROTOCOL_YAHOO
+                        it.isMsn -> Im.PROTOCOL_MSN
+                        it.isIcq -> Im.PROTOCOL_ICQ
+                        it.isSkype -> Im.PROTOCOL_SKYPE
+                        typeString == HANGOUTS -> Im.PROTOCOL_GOOGLE_TALK
+                        typeString == QQ -> Im.PROTOCOL_QQ
+                        typeString == JABBER -> Im.PROTOCOL_JABBER
+                        else -> Im.PROTOCOL_CUSTOM
+                    }
+
+                    val label = if (type == Im.PROTOCOL_CUSTOM && typeString.isNotEmpty()) {
+                        try {
+                            URLDecoder.decode(typeString, "UTF-8")
+                        } catch (_: Exception) {
+                            typeString
+                        }
+                    } else {
+                        ""
+                    }
+                    IMs.add(IM(value, type, label))
+                }
+
+                val contact = Contact(
+                    id = 0,
+                    prefix = prefix,
+                    firstName = firstName,
+                    middleName = middleName,
+                    surname = surname,
+                    suffix = suffix,
+                    nickname = nickname,
+                    photoUri = photoUri,
+                    phoneNumbers = phoneNumbers,
+                    emails = emails,
+                    addresses = addresses,
+                    events = events,
+                    source = targetContactSource,
+                    starred = starred,
+                    contactId = contactId,
+                    thumbnailUri = thumbnailUri,
+                    photo = photo,
+                    notes = notes,
+                    groups = groups,
+                    organization = organization,
+                    websites = websites,
+                    IMs = IMs,
+                    mimetype = DEFAULT_MIMETYPE,
+                    ringtone = ringtone
+                )
+
+                // if there is no N and ORG fields at the given contact, only FN, treat it as an organization
+                if (
+                    contact.getNameToDisplay().isEmpty()
+                    && contact.organization.isEmpty()
+                    && ezContact.formattedName?.value?.isNotEmpty() == true
+                ) {
+                    contact.organization.company = ezContact.formattedName.value
+                    contact.mimetype = CommonDataKinds.Organization.CONTENT_ITEM_TYPE
+                }
+
+                if (contact.isABusinessContact()) {
+                    contact.mimetype = CommonDataKinds.Organization.CONTENT_ITEM_TYPE
+                }
+
+                // skip contacts that already exist, so importing the same file twice doesn't create duplicates
+                val contactKey = getContactKey(contact)
+                if (contactKey != null && contactKey in existingContactKeys) {
+                    contactsSkipped++
+                    continue
+                }
+
+                if (ContactsHelper(context).insertContact(contact)) {
+                    contactsImported++
+                    contactKey?.let { existingContactKeys.add(it) }
+                } else {
+                    contactsFailed++
+                }
+                } catch (e: Exception) {
+                    Log.w(TAG, "Failed to import single VCard entry: ${e.javaClass.simpleName}")
+                    contactsFailed++
+                }
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to import contacts: ${e.javaClass.simpleName}", e)
+            context.showErrorToast(e, Toast.LENGTH_LONG)
+            contactsFailed++
+        }
+
+        if (contactsSkipped > 0) {
+            Log.i(TAG, "Skipped $contactsSkipped contacts that already exist")
+        }
+
+        return when {
+            contactsImported == 0 && contactsSkipped == 0 -> IMPORT_FAIL
+            contactsImported == 0 && contactsFailed > 0 -> IMPORT_FAIL
+            contactsFailed > 0 -> IMPORT_PARTIAL
+            else -> IMPORT_OK
+        }
+    }
+
+    private fun getExistingContactKeys(targetContactSource: String): HashSet<String> {
+        val keys = HashSet<String>()
+        val latch = CountDownLatch(1)
+        ContactsHelper(context).getContacts(getAll = true, gettingDuplicates = true) { contacts ->
+            contacts.filter { it.source == targetContactSource }.mapNotNullTo(keys) { getContactKey(it) }
+            latch.countDown()
+        }
+
+        if (!latch.await(EXISTING_CONTACTS_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
+            Log.w(TAG, "Timed out loading existing contacts, duplicates will not be skipped")
+            return HashSet()
+        }
+        return keys
+    }
+
+    private fun getContactKey(contact: Contact): String? {
+        val name = contact.getNameToDisplay().trim().lowercase(Locale.getDefault())
+        val numbers = contact.phoneNumbers.map { getCanonicalPhoneNumber(it.value) }.filter { it.isNotEmpty() }.sorted()
+        val emails = contact.emails.map { it.value.trim().lowercase(Locale.getDefault()) }.filter { it.isNotEmpty() }.sorted()
+        if (name.isEmpty() && numbers.isEmpty() && emails.isEmpty()) {
+            return null
+        }
+
+        return "$name|${numbers.joinToString(",")}|${emails.joinToString(",")}"
+    }
+
+    private fun formatDateToDayCode(date: LocalDate): String {
+        if (date.year == 1900) {
+            return "--%02d-%02d".format(date.monthValue, date.dayOfMonth)
+        }
+
+        return "%04d-%02d-%02d".format(
+            date.year, date.monthValue, date.dayOfMonth
+        )
+    }
+
+    private fun formatPartialDateToDayCode(partialDate: PartialDate): String {
+        return "--%02d-%02d".format(
+            partialDate.month, partialDate.date
+        )
+    }
+
+    private fun getContactGroups(ezContact: VCard, storedGroups: List<Group>): ArrayList<Group> {
+        val groups = ArrayList<Group>()
+        val groupNames = ezContact.categories?.values ?: return groups
+        groupNames.forEach { groupName ->
+            val storedGroup = storedGroups.firstOrNull { it.title == groupName }
+            if (storedGroup != null) {
+                groups.add(storedGroup)
+            }
+        }
+        return groups
+    }
+
+    private fun getPhoneNumberTypeId(type: String, subtype: String?) =
+        when (type.uppercase(Locale.getDefault())) {
+            CELL -> Phone.TYPE_MOBILE
+            HOME -> {
+                if (subtype?.uppercase(Locale.getDefault()) == FAX) {
+                    Phone.TYPE_FAX_HOME
+                } else {
+                    Phone.TYPE_HOME
+                }
+            }
+
+            WORK -> {
+                if (subtype?.uppercase(Locale.getDefault()) == FAX) {
+                    Phone.TYPE_FAX_WORK
+                } else {
+                    Phone.TYPE_WORK
+                }
+            }
+
+            MAIN -> Phone.TYPE_MAIN
+            WORK_FAX -> Phone.TYPE_FAX_WORK
+            HOME_FAX -> Phone.TYPE_FAX_HOME
+            FAX -> Phone.TYPE_FAX_WORK
+            PAGER -> Phone.TYPE_PAGER
+            OTHER -> Phone.TYPE_OTHER
+            else -> Phone.TYPE_CUSTOM
+        }
+
+    private fun getEmailTypeId(type: String) = when (type.uppercase(Locale.getDefault())) {
+        HOME -> CommonDataKinds.Email.TYPE_HOME
+        WORK -> CommonDataKinds.Email.TYPE_WORK
+        MOBILE -> CommonDataKinds.Email.TYPE_MOBILE
+        OTHER -> CommonDataKinds.Email.TYPE_OTHER
+        else -> CommonDataKinds.Email.TYPE_CUSTOM
+    }
+
+    private fun getAddressTypeId(type: String) = when (type.uppercase(Locale.getDefault())) {
+        HOME -> StructuredPostal.TYPE_HOME
+        WORK -> StructuredPostal.TYPE_WORK
+        OTHER -> StructuredPostal.TYPE_OTHER
+        else -> StructuredPostal.TYPE_CUSTOM
+    }
+
+    private fun decodeSampledPhoto(byteArray: ByteArray, maxDimension: Int = 720): Bitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(byteArray, 0, byteArray.size, bounds)
+        var sample = 1
+        while (bounds.outWidth / sample > maxDimension || bounds.outHeight / sample > maxDimension) {
+            sample *= 2
+        }
+        val opts = BitmapFactory.Options().apply { inSampleSize = sample }
+        return BitmapFactory.decodeByteArray(byteArray, 0, byteArray.size, opts)
+    }
+
+    private fun savePhoto(byteArray: ByteArray?): String {
+        if (byteArray == null || byteArray.isEmpty()) {
+            return ""
+        }
+
+        val bitmap = decodeSampledPhoto(byteArray) ?: return ""
+        val file = context.getCachePhoto()
+        try {
+            FileOutputStream(file).use { out ->
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 92, out)
+            }
+        } finally {
+            bitmap.recycle()
+        }
+
+        val uri = FileProvider.getUriForFile(context, "${context.packageName}.provider", file)
+        return uri.toString()
+    }
+
+    private fun getPreferredValue(type: String?): Int {
+        if (type != null && type.startsWith("$PREF=".lowercase())) {
+            return type.substringAfter('=', "").toIntOrNull() ?: -1
+        }
+        return -1
+    }
+}

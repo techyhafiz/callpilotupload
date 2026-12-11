@@ -1,0 +1,43 @@
+📞 PAMETNIJI POZIVI, DIZAJNIRAN ZA JASNOĆU
+
+Phonexa je telefonska aplikacija usmjerena na privatnost napravljena za korisnike koji žele čisto, pouzdano i učinkovito iskustvo pozivanja. Temeljen na Fossify Phoneu i razvijen kao neovisni fork, Phonexa uvodi značajna poboljšanja u upravljanju pozivima, upotrebljivosti i performansama dok ostaje potpuno besplatan i otvorenog koda.
+
+🔒 PRIVATNOST NA PRVOM MJERU
+
+Vaša telefonska aplikacija trebala bi raditi za vas, a ne pratiti vas. Phonexa ne sadrži oglase, nema tragače, nema kupnje niti nepotrebno prikupljanje podataka. Vaša povijest poziva, kontakti i komunikacija ostaju pod vašom kontrolom.
+
+📋 IZMIŠLJENA POVIJEST POZIVA
+
+Phonexa predstavlja redizajnirani sustav povijesti poziva usmjeren na brzinu i upotrebljivost.
+
+Tradicionalni zapisnici poziva s vremenom mogu postati pretrpani, prikazujući tisuće dvostrukih unosa istih kontakata. Phonexa ima drugačiji pristup organiziranjem nedavnih poziva oko jedinstvenih pozivatelja umjesto učitavanja svakog povijesnog zapisa poziva odjednom.
+
+Pogodnosti uključuju:
+
+• Brže pokretanje i glatkija navigacija
+• Čišće sučelje nedavnih poziva
+• Smanjeni nered od ponovljenih unosa poziva
+• Namjenska stranica s detaljima poziva za svaki kontakt
+• Potpuna povijest poziva dostupna kada je potrebna
+
+Umjesto prikazivanja stotina ponovljenih unosa od istog pozivatelja u glavnom prikazu nedavnih poziva, Phonexa prikazuje sažeti pregled vaše povijesti komunikacije. Detaljni zapisi poziva ostaju dostupni putem namjenskog zaslona s detaljima poziva.
+
+🎨 MODERAN I JEDNOSTAVAN DIZAJN
+
+Phonexa uvodi poboljšanja korisničkog sučelja usmjerena na upotrebljivost i jasnoću. Sučelje je osmišljeno tako da se čini poznatim, a istovremeno pruža jednostavnije iskustvo za svakodnevnu upotrebu telefona.
+
+⚡ BRZ I LAGAAN
+
+Napravljen da bude učinkovit i brz, Phonexa smanjuje nepotrebnu obradu podataka u biraču i zaslonima nedavnih poziva, pomažući u održavanju glatkog iskustva čak i za korisnike s velikom poviješću poziva.
+
+🌍 POTPUNO OTVORENI IZVOR
+
+Phonexa je softver otvorenog koda. Svatko može pregledati izvorni kod, doprinijeti poboljšanjima ili pomoći u oblikovanju budućnosti projekta.
+
+❤️ RAZVOJ POKRETEN ZAJEDNICOM
+
+Phonexa je neovisni fork Fossify Phonea, stvoren za poboljšanje iskustva pozivanja kroz fokusirani razvoj i poboljšanja vođena korisnicima.
+
+Preuzmite Phonexa i uživajte u čistijem, bržem telefonskom iskustvu koje više poštuje privatnost.
+
+Kod otvorenog koda: https://www.github.com/dhilipmpms/Phonexa

@@ -1,0 +1,19 @@
+*.iml
+*.aab
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+keystore.jks
+keystore.properties
+fastlane/fastlane.json
+fastlane/report.xml
+.kotlin/
+
+
+# Local donor reference repos
+_refs/
+stitch_ai_mobile_call_assistant.zip
+app/libs/*.aar

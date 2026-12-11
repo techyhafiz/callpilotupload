@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="shizuku_recorder_prefs.xml" />
+        <exclude domain="sharedpref" path="call_recording_metadata.xml" />
+        <exclude domain="sharedpref" path="phonexa_ai_prefs.xml" />
+        <exclude domain="sharedpref" path="phonexa_ai_vault_prefs.xml" />
+        <exclude domain="sharedpref" path="Prefs.xml" />
+        <exclude domain="file" path="recordings/" />
+        <exclude domain="file" path="call_backgrounds/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="shizuku_recorder_prefs.xml" />
+        <exclude domain="sharedpref" path="call_recording_metadata.xml" />
+        <exclude domain="sharedpref" path="phonexa_ai_prefs.xml" />
+        <exclude domain="sharedpref" path="phonexa_ai_vault_prefs.xml" />
+        <exclude domain="file" path="recordings/" />
+    </device-transfer>
+</data-extraction-rules>

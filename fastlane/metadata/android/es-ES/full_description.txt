@@ -1,0 +1,43 @@
+📞 LLAMADAS MÁS INTELIGENTES, DISEÑADAS PARA LA CLARIDAD
+
+Phonexa es una aplicación telefónica centrada en la privacidad creada para usuarios que desean una experiencia de llamadas limpia, confiable y eficiente. Basado en Fossify Phone y desarrollado como una bifurcación independiente, Phonexa introduce mejoras significativas en la gestión de llamadas, la usabilidad y el rendimiento sin dejar de ser completamente gratuito y de código abierto.
+
+🔒 PRIVACIDAD PRIMERO
+
+La aplicación de tu teléfono debería funcionar para ti, no rastrearte. Phonexa no contiene anuncios, rastreadores, compras ni recopilación de datos innecesaria. Su historial de llamadas, contactos y comunicaciones permanecen bajo su control.
+
+📋 HISTORIAL DE LLAMADAS REINVENTADO
+
+Phonexa presenta un sistema de historial de llamadas rediseñado centrado en la velocidad y la usabilidad.
+
+Los registros de llamadas tradicionales pueden volverse saturados con el tiempo y mostrar miles de entradas duplicadas de los mismos contactos. Phonexa adopta un enfoque diferente al organizar las llamadas recientes en torno a personas que llaman únicas en lugar de cargar todos los registros históricos de llamadas a la vez.
+
+Los beneficios incluyen:
+
+• Inicio más rápido y navegación más fluida
+• Interfaz de llamadas recientes más limpia
+• Reducción del desorden causado por entradas de llamadas repetidas
+• Página de detalles de llamadas dedicada para cada contacto
+• Historial de llamadas completo disponible cuando sea necesario
+
+En lugar de mostrar cientos de entradas repetidas de la misma persona que llama en la vista principal de llamadas recientes, Phonexa muestra una descripción general concisa de su historial de comunicaciones. Los registros de llamadas detallados permanecen accesibles a través de la pantalla de detalles de llamadas dedicada.
+
+🎨 DISEÑO MODERNO Y FACIL DE USAR
+
+Phonexa introduce mejoras en la interfaz de usuario centradas en la usabilidad y la claridad. La interfaz está diseñada para resultar familiar y al mismo tiempo proporciona una experiencia más optimizada para el uso diario del teléfono.
+
+⚡ RÁPIDO Y LIGERO
+
+Diseñado para ser eficiente y receptivo, Phonexa minimiza el procesamiento de datos innecesario en las pantallas del marcador y de llamadas recientes, lo que ayuda a mantener una experiencia fluida incluso para usuarios con un gran historial de llamadas.
+
+🌍 CÓDIGO TOTALMENTE ABIERTO
+
+Phonexa es un software de código abierto. Cualquiera puede inspeccionar el código fuente, contribuir con mejoras o ayudar a dar forma al futuro del proyecto.
+
+❤️ DESARROLLO IMPULSADO POR LA COMUNIDAD
+
+Phonexa es una bifurcación independiente de Fossify Phone, creada para mejorar la experiencia de llamadas mediante desarrollo enfocado y mejoras impulsadas por el usuario.
+
+Descarga Phonexa y disfruta de una experiencia telefónica más limpia, más rápida y más respetuosa con la privacidad.
+
+Código de fuente abierta: https://www.github.com/dhilipmpms/Phonexa

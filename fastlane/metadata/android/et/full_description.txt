@@ -1,0 +1,43 @@
+📞 TARKAM HELISTAMINE, SELGUSE TAGAMISEKS
+
+Phonexa on privaatsusele keskendunud telefonirakendus, mis on loodud kasutajatele, kes soovivad puhast, usaldusväärset ja tõhusat helistamiskogemust. Fossify Phone'il põhinev ja sõltumatu kahvlina välja töötatud Phonexa tutvustab olulisi täiustusi kõnede haldamises, kasutatavuses ja jõudluses, jäädes samas täiesti tasuta ja avatud lähtekoodiga.
+
+🔒 PRIVAATSUS ESIMESE
+
+Teie telefonirakendus peaks teie heaks töötama, mitte teid jälgima. Phonexa ei sisalda reklaame, jälgijaid, oste ega tarbetut andmete kogumist. Teie kõneajalugu, kontaktid ja suhtlus jäävad teie kontrolli alla.
+
+📋 REIMGINEED KÕNEAJALUGU
+
+Phonexa tutvustab ümberkujundatud kõneajaloo süsteemi, mis keskendub kiirusele ja kasutatavusele.
+
+Traditsioonilised kõnelogid võivad aja jooksul muutuda segaseks, kuvades samadelt kontaktidelt tuhandeid korduvaid kirjeid. Phonexa kasutab teistsugust lähenemist, korraldades hiljutised kõned kordumatute helistajate ümber, selle asemel et laadida iga ajalooline kõnekirje korraga.
+
+Hüvede hulka kuuluvad:
+
+• Kiirem käivitamine ja sujuvam navigeerimine
+• Puhtam viimaste kõnede liides
+• Vähenenud segadus korduvatest kõnede sisestamisest
+• Spetsiaalne kõne üksikasjade leht iga kontakti jaoks
+• Vajadusel saadaval täielik kõneajalugu
+
+Selle asemel, et kuvada viimaste kõnede põhivaates sadu korduvaid kirjeid samalt helistajalt, näitab Phonexa lühikest ülevaadet teie suhtlusajaloost. Üksikasjalikud kõnekirjed jäävad juurdepääsetavaks spetsiaalse kõne üksikasjade ekraani kaudu.
+
+🎨 MODERNNE JA KASUTAJASÕBRALIK DISAIN
+
+Phonexa tutvustab kasutajaliidese täiustusi, mis on keskendunud kasutatavusele ja selgusele. Liides on loodud tunduma tuttavana, pakkudes samal ajal sujuvamat kogemust igapäevaseks telefoni kasutamiseks.
+
+⚡ KIIRE JA KERGE
+
+Tõhusaks ja tundlikuks loodud Phonexa minimeerib tarbetut andmetöötlust helistaja ja viimaste kõnede ekraanidel, aidates säilitada sujuvat kasutuskogemust isegi suure kõneajalooga kasutajatel.
+
+🌍 TÄIELIKULT AVATUD ALLIKAS
+
+Phonexa on avatud lähtekoodiga tarkvara. Igaüks saab vaadata lähtekoodi, anda oma panuse parendustesse või aidata kujundada projekti tulevikku.
+
+❤️ KOGUKONNALÕITUD ARENG
+
+Phonexa on Fossify Phone'i sõltumatu kahvel, mis on loodud kõnekogemuse parandamiseks sihipärase arenduse ja kasutajapõhiste täiustuste kaudu.
+
+Laadige alla Phonexa ja nautige puhtamat, kiiremat ja privaatsust austavamat telefonikogemust.
+
+Avatud lähtekoodiga kood: https://www.github.com/dhilipmpms/Phonexa

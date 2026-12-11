@@ -1,0 +1,8 @@
+Initial Phonexa release
+
+• Forked from Fossify Phone
+• Optimized Recents performance
+• Faster contact loading in Recents
+• Better contact matching
+• Enhanced UI responsiveness
+• Multiple Phonexa customizations

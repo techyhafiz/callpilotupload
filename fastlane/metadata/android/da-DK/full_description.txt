@@ -1,0 +1,43 @@
+📞 SMARTERE OPKALDELSE, DESIGNET TIL TYDELIGHED
+
+Phonexa er en privatlivsfokuseret telefonapplikation bygget til brugere, der ønsker en ren, pålidelig og effektiv opkaldsoplevelse. Baseret på Fossify Phone og udviklet som en uafhængig gaffel, introducerer Phonexa betydelige forbedringer til opkaldsstyring, brugervenlighed og ydeevne, mens den forbliver helt gratis og åben kildekode.
+
+🔒 PRIVACY FØRST
+
+Din telefonapp skal fungere for dig, ikke spore dig. Phonexa indeholder ingen annoncer, ingen trackere, ingen køb og ingen unødvendig dataindsamling. Din opkaldshistorik, kontakter og kommunikation forbliver under din kontrol.
+
+📋 GENTAGET OPKALDSHISTORIE
+
+Phonexa introducerer et nydesignet opkaldshistoriksystem med fokus på hastighed og brugervenlighed.
+
+Traditionelle opkaldslogger kan blive rodet over tid, og vise tusindvis af duplikerede poster fra de samme kontakter. Phonexa tager en anden tilgang ved at organisere de seneste opkald omkring unikke opkaldere i stedet for at indlæse hver historisk opkaldspost på én gang.
+
+Fordelene omfatter:
+
+• Hurtigere opstart og smidigere navigation
+• Renere grænseflade for seneste opkald
+• Reduceret rod fra gentagne opkaldsposter
+• Dedikeret side med opkaldsdetaljer for hver kontakt
+• Fuldstændig opkaldshistorik tilgængelig, når det er nødvendigt
+
+I stedet for at vise hundredvis af gentagne indtastninger fra den samme opkalder i hovedvisningen for seneste opkald, viser Phonexa et kortfattet overblik over din kommunikationshistorik. Detaljerede opkaldsregistre forbliver tilgængelige via den dedikerede skærm med opkaldsdetaljer.
+
+🎨 MODERNE OG BRUGERVENLIGT DESIGN
+
+Phonexa introducerer UI-forbedringer med fokus på brugervenlighed og klarhed. Grænsefladen er designet til at føles bekendt, samtidig med at den giver en mere strømlinet oplevelse til daglig telefonbrug.
+
+⚡ HURTIG OG LET
+
+Phonexa er bygget til at være effektiv og lydhør og minimerer unødvendig databehandling i opkaldsskærmen og de seneste opkaldsskærme, hvilket hjælper med at opretholde en jævn oplevelse selv for brugere med store opkaldshistorik.
+
+🌍 FULDSTÆNDIG ÅBEN KILDE
+
+Phonexa er open source-software. Alle kan inspicere kildekoden, bidrage med forbedringer eller være med til at forme projektets fremtid.
+
+❤️ FÆLLESSKABSDRIVET UDVIKLING
+
+Phonexa er en uafhængig fork af Fossify Phone, skabt til at forbedre opkaldsoplevelsen gennem fokuseret udvikling og brugerdrevne forbedringer.
+
+Download Phonexa og nyd en renere, hurtigere og mere privatlivsrespekterende telefonoplevelse.
+
+Open Source-kode: https://www.github.com/dhilipmpms/Phonexa

@@ -1,0 +1,43 @@
+📞 DAHA AKILLI ARAMA, NETLİK İÇİN TASARLANMIŞ
+
+Phonexa, temiz, güvenilir ve verimli bir arama deneyimi isteyen kullanıcılar için oluşturulmuş, gizlilik odaklı bir telefon uygulamasıdır. Fossify Phone'u temel alan ve bağımsız bir çatal olarak geliştirilen Phonexa, tamamen ücretsiz ve açık kaynak kalarak çağrı yönetimi, kullanılabilirlik ve performansta önemli iyileştirmeler sunuyor.
+
+🔒 ÖNCE GİZLİLİK
+
+Telefon uygulamanız sizi izlememeli, sizin için çalışmalıdır. Phonexa hiçbir reklam, hiçbir izleyici, hiçbir satın alma ve gereksiz veri toplama içermez. Arama geçmişiniz, kişileriniz ve iletişiminiz kontrolünüz altında kalır.
+
+📋 YENİDEN TASARLANMIŞ ÇAĞRI GEÇMİŞİ
+
+Phonexa, hız ve kullanışlılığa odaklanan yeniden tasarlanmış bir çağrı geçmişi sistemi sunar.
+
+Geleneksel arama kayıtları zamanla karmaşık hale gelebilir ve aynı kişilerden gelen binlerce mükerrer giriş görüntülenebilir. Phonexa, tüm geçmiş arama kayıtlarını aynı anda yüklemek yerine, son aramaları benzersiz arayanlar etrafında düzenleyerek farklı bir yaklaşım benimsiyor.
+
+Faydaları şunları içerir:
+
+• Daha hızlı başlatma ve daha sorunsuz gezinme
+• Daha temiz son aramalar arayüzü
+• Tekrarlanan çağrı girişlerinden kaynaklanan karmaşanın azalması
+• Her kişi için özel çağrı ayrıntıları sayfası
+• Gerektiğinde eksiksiz arama geçmişi mevcuttur
+
+Phonexa, ana son aramalar görünümünde aynı arayandan tekrarlanan yüzlerce girişi görüntülemek yerine, iletişim geçmişinizin kısa bir özetini gösterir. Ayrıntılı çağrı kayıtlarına, özel çağrı ayrıntıları ekranından erişilebilmektedir.
+
+🎨 MODERN VE KULLANICI DOSTU TASARIM
+
+Phonexa, kullanılabilirlik ve netliğe odaklanan kullanıcı arayüzü iyileştirmelerini sunar. Arayüz, günlük telefon kullanımı için daha akıcı bir deneyim sunarken aynı zamanda tanıdık gelecek şekilde tasarlanmıştır.
+
+⚡ HIZLI VE HAFİF
+
+Verimli ve duyarlı olacak şekilde tasarlanan Phonexa, çeviricide ve son arama ekranlarında gereksiz veri işlemeyi en aza indirerek, büyük arama geçmişine sahip kullanıcılar için bile sorunsuz bir deneyimin sürdürülmesine yardımcı olur.
+
+🌍 TAMAMEN AÇIK KAYNAK
+
+Phonexa açık kaynaklı bir yazılımdır. Herkes kaynak kodunu inceleyebilir, iyileştirmelere katkıda bulunabilir veya projenin geleceğini şekillendirmeye yardımcı olabilir.
+
+❤️ TOPLULUK ODAKLI KALKINMA
+
+Phonexa, odaklı geliştirme ve kullanıcı odaklı iyileştirmeler yoluyla arama deneyimini geliştirmek için oluşturulmuş, Fossify Phone'un bağımsız bir çatalıdır.
+
+Phonexa'ı indirin ve daha temiz, daha hızlı ve gizliliğe daha fazla saygılı bir telefon deneyiminin keyfini çıkarın.
+
+Açık Kaynak Kodu: https://www.github.com/dhilipmpms/Phonexa

@@ -1,0 +1,43 @@
+📞 CHYTŘEJŠÍ VOLÁNÍ, NAVRŽENO PRO PŘEHLEDNOST
+
+Phonexa je telefonní aplikace zaměřená na soukromí vytvořená pro uživatele, kteří chtějí čisté, spolehlivé a efektivní volání. Phonexa, založený na Fossify Phone a vyvinutý jako nezávislá vidlice, představuje významná vylepšení správy hovorů, použitelnosti a výkonu, přičemž zůstává zcela zdarma a s otevřeným zdrojovým kódem.
+
+🔒 SOUKROMÍ NA prvním místě
+
+Aplikace v telefonu by vám měla fungovat, ne vás sledovat. Phonexa neobsahuje žádné reklamy, žádné trackery, žádné nákupy a žádný zbytečný sběr dat. Vaše historie hovorů, kontakty a komunikace zůstávají pod vaší kontrolou.
+
+📋 PŘEMĚNĚNÁ HISTORIE VOLÁNÍ
+
+Phonexa představuje přepracovaný systém historie hovorů zaměřený na rychlost a použitelnost.
+
+Tradiční protokoly hovorů mohou být časem nepřehledné a zobrazují tisíce duplicitních záznamů od stejných kontaktů. Phonexa má jiný přístup a organizuje nedávné hovory kolem jedinečných volajících namísto načítání všech historických záznamů hovorů najednou.
+
+Mezi výhody patří:
+
+• Rychlejší spuštění a plynulejší navigace
+• Čistší rozhraní posledních hovorů
+• Snížení nepořádku z opakovaných hovorů
+• Vyhrazená stránka s podrobnostmi o hovoru pro každý kontakt
+• Kompletní historie hovorů dostupná v případě potřeby
+
+Místo zobrazení stovek opakovaných záznamů od stejného volajícího v hlavním zobrazení posledních hovorů zobrazuje Phonexa stručný přehled historie vaší komunikace. Podrobné záznamy hovorů zůstávají přístupné prostřednictvím vyhrazené obrazovky podrobností o hovoru.
+
+🎨 MODERNÍ A UŽIVATELSKY PŘÍJEMNÝ DESIGN
+
+Phonexa představuje vylepšení uživatelského rozhraní zaměřené na použitelnost a přehlednost. Rozhraní je navrženo tak, aby bylo známé a zároveň poskytovalo efektivnější zážitek pro každodenní používání telefonu.
+
+⚡ RYCHLÝ A LEHKÝ
+
+Phonexa, navržený tak, aby byl efektivní a pohotový, minimalizuje zbytečné zpracování dat na obrazovce vytáčení a posledních hovorů, což pomáhá udržovat hladký zážitek i pro uživatele s velkou historií hovorů.
+
+🌍 PLNĚ OTEVŘENÝ ZDROJ
+
+Phonexa je software s otevřeným zdrojovým kódem. Kdokoli může zkontrolovat zdrojový kód, přispět k vylepšení nebo pomoci utvářet budoucnost projektu.
+
+❤️ ROZVOJ ŘÍZENÝ KOMUNITOU
+
+Phonexa je nezávislá vidlice Fossify Phone, vytvořená s cílem zlepšit zážitek z volání prostřednictvím cíleného vývoje a uživatelsky řízených vylepšení.
+
+Stáhněte si Phonexa a užijte si čistší, rychlejší a více soukromí respektující telefonování.
+
+Open-Source kód: https://www.github.com/dhilipmpms/Phonexa

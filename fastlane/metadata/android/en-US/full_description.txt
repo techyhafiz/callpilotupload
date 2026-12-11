@@ -1,0 +1,62 @@
+📞 SMARTER CALLING, DESIGNED FOR CLARITY
+
+Phonexa is a privacy-focused Android phone application built for users who want a clean, reliable, and efficient calling experience. Based on Fossify Phone and developed as an independent fork, Phonexa enhances the original experience with improved call management, usability, performance, and **Shizuku-based call recording support** while remaining completely free and open source.
+🔒 PRIVACY FIRST
+
+Your phone app should work for you, not track you. Phonexa contains no ads, no trackers, no purchases, and no unnecessary data collection. Your call history, contacts, and communication remain under your control.
+
+📋 REIMAGINED CALL HISTORY
+
+Phonexa introduces a redesigned call history system focused on speed and usability.
+
+Traditional call logs can become cluttered over time, displaying thousands of duplicate entries from the same contacts. Phonexa takes a different approach by organizing recent calls around unique callers instead of loading every historical call record at once.
+
+Benefits include:
+
+• Faster startup and smoother navigation
+• Cleaner recent calls interface
+• Reduced clutter from repeated call entries
+• Dedicated call details page for each contact
+• Complete call history available when needed
+
+Instead of displaying hundreds of repeated entries from the same caller in the main recent calls view, Phonexa shows a concise overview of your communication history. Detailed call records remain accessible through the dedicated call details screen.
+
+🎙️ CALL RECORDING
+
+Phonexa introduces call recording support through Shizuku integration, allowing users to record phone conversations on supported devices.
+
+Features include:
+
+• Shizuku-based call recording
+• Integration with the Shizuku Call Recorder implementation
+• Recording support depends on Android version and device compatibility
+
+**F-Droid builds:**
+The required `scrcpy-server` binary needs to be imported separately. Don't worry about complicated manual setup! You can download and import the required binary directly from within Phonexa using its built-in import option.
+
+**GitHub builds:**
+The required `scrcpy-server` binary is already bundled with the APK, so no separate download or import is necessary.
+
+Shizuku setup is required to use call recording. Availability may vary depending on the device, Android version, and manufacturer restrictions.
+
+Please respect applicable call-recording consent and privacy laws.
+
+🎨 MODERN AND USER-FRIENDLY DESIGN
+
+Phonexa introduces UI refinements focused on usability and clarity. The interface is designed to feel familiar while providing a more streamlined experience for daily phone usage.
+
+⚡ FAST AND LIGHTWEIGHT
+
+Built to be efficient and responsive, Phonexa minimizes unnecessary data processing in the dialer and recent calls screens, helping maintain a smooth experience even for users with large call histories.
+
+🌍 FULLY OPEN SOURCE
+
+Phonexa is open source software. Anyone can inspect the source code, contribute improvements, or help shape the future of the project.
+
+❤️ COMMUNITY-DRIVEN DEVELOPMENT
+
+Phonexa is an independent fork of Fossify Phone, created to improve the calling experience through focused development and user-driven enhancements.
+
+Download Phonexa and enjoy a cleaner, faster, and more privacy-respecting phone experience.
+
+Open-Source Code: https://www.github.com/dhilipmpms/Phonexa

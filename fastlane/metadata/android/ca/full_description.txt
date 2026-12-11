@@ -1,0 +1,43 @@
+📞 TRUCADES MÉS INTELLIGENTS, DISSENYADAS PER A LA CLARITAT
+
+Phonexa és una aplicació telefònica centrada en la privadesa creada per als usuaris que volen una experiència de trucada neta, fiable i eficient. Basat en Fossify Phone i desenvolupat com una bifurcació independent, Phonexa introdueix millores significatives en la gestió de trucades, la usabilitat i el rendiment, mentre es manté completament gratuït i de codi obert.
+
+🔒 PRIMERA PRIVADA
+
+La vostra aplicació de telèfon hauria de funcionar per a vosaltres, no fer-vos un seguiment. Phonexa no conté anuncis, rastrejadors, compres i cap recopilació de dades innecessàries. El vostre historial de trucades, contactes i comunicacions romanen sota el vostre control.
+
+📋 HISTÒRIA DE TROBADA REIMAGINADA
+
+Phonexa presenta un sistema d'historial de trucades redissenyat centrat en la velocitat i la usabilitat.
+
+Els registres de trucades tradicionals es poden desordenar amb el temps, mostrant milers d'entrades duplicades dels mateixos contactes. Phonexa adopta un enfocament diferent organitzant les trucades recents al voltant de persones que trucen úniques en lloc de carregar tots els registres històrics de trucades alhora.
+
+Els beneficis inclouen:
+
+• Inici més ràpid i navegació més suau
+• Interfície de trucades recents més neta
+• Disminució del desordre de les entrades de trucades repetides
+• Pàgina de detalls de trucada dedicada per a cada contacte
+• Historial complet de trucades disponible quan sigui necessari
+
+En lloc de mostrar centenars d'entrades repetides de la mateixa persona que truca a la vista principal de trucades recents, Phonexa mostra una visió general concisa del vostre historial de comunicacions. Els registres detallats de trucades segueixen sent accessibles a través de la pantalla de detalls de trucades dedicada.
+
+🎨 DISSENY MODERN I FACIL D'USAR
+
+Phonexa introdueix millores de la interfície d'usuari centrades en la usabilitat i la claredat. La interfície està dissenyada per sentir-se familiar alhora que ofereix una experiència més simplificada per a l'ús diari del telèfon.
+
+⚡ RÀPID I LLEUGERO
+
+Creat per ser eficient i sensible, Phonexa minimitza el processament de dades innecessari al marcador i a les pantalles de trucades recents, ajudant a mantenir una experiència fluida fins i tot per als usuaris amb grans historials de trucades.
+
+🌍 CODI TOTALMENT OBERT
+
+Phonexa és un programari de codi obert. Qualsevol pot inspeccionar el codi font, aportar millores o ajudar a donar forma al futur del projecte.
+
+❤️ DESENVOLUPAMENT COMUNITAT
+
+Phonexa és una bifurcació independent de Fossify Phone, creada per millorar l'experiència de trucada mitjançant un desenvolupament centrat i millores impulsades per l'usuari.
+
+Baixeu Phonexa i gaudiu d'una experiència de telèfon més neta, ràpida i respectuosa amb la privadesa.
+
+Codi de font obert: https://www.github.com/dhlipmpms/Phonexa
