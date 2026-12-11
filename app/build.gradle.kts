@@ -319,7 +319,7 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
-    testImplementation("io.mockk:mockk:1.13.13")
+    testImplementation("io.mockk:mockk:1.14.13")
 
     // Jetpack Compose dependencies for Relay UI
     implementation(platform("androidx.compose:compose-bom:2024.09.03"))
